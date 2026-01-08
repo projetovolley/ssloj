@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registro de Batalhas - Saint Seiya Lendas da Justiça</title>
+    <!-- Font Awesome para ícones -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Seu CSS personalizado -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div style="display: flex; flex-direction: column; align-items: center; width: 100%;">
+                <h1><i class="fas fa-fist-raised"></i> Registro de Batalhas - Saint Seiya: Lendas da Justiça</h1>
+                <p class="subtitle">Sistema para registro manual de batalhas - Versão 3.0</p>
+                
+                <!-- Backup discreto no canto superior direito -->
+                <div id="backupStatus" class="backup-status good" style="position: absolute; top: 20px; right: 20px;">
+                    <i class="fas fa-check-circle"></i> 
+                    <span id="backupText">Backup recente (0 dias)</span>
+                </div>
+            </div>
+        </header>
+        
+        <div class="main-content">
+            
+            <!-- Meus Cavaleiros -->
+            <div class="section my-knights">
+                <h2 class="section-title">
+                    <span><i class="fas fa-user-check"></i> Meus Cavaleiros</span>
+                </h2>
+                
+                <div class="default-values">
+                    <h3><i class="fas fa-sliders-h"></i> Configurações Padrão</h3>
+                    <div class="checkbox-group">
+                        <input type="checkbox" id="useDefaults" checked>
+                        <label for="useDefaults">Usar valores padrão para novos cavaleiros</label>
+                    </div>
+                    
+                    <div class="attributes-grid">
+                        <div class="attribute-group">
+                            <label for="defaultStars">Estrelas</label>
+                            <input type="number" id="defaultStars" min="5" max="16" value="16">
+                        </div>
+                        
+                        <div class="attribute-group">
+                            <label for="defaultArmor">Armadura</label>
+                            <select id="defaultArmor">
+                                <option value="0">0</option>
+                                <option value="10">10</option>
+                                <option value="20">20</option>
+                                <option value="30" selected>30</option>
+                                <option value="40">40</option>
+                            </select>
+                        </div>
+                        
+                        <div class="attribute-group">
+                            <label for="defaultConstellation">Constelação</label>
+                            <select id="defaultConstellation">
+                                <option value="0">0</option>
+                                <option value="3">3</option>
+                                <option value="9" selected>9</option>
+                                <option value="10">10</option>
+                            </select>
+                        </div>
+                        
+                        <div class="attribute-group">
+                            <label for="defaultArayas">Arayas</label>
+                            <select id="defaultArayas">
+                                <option value="0" selected>0</option>
+                                <option value="5">5</option>
+                                <option value="10">10</option>
+                                <option value="15">15</option>
+                                <option value="20">20</option>
+                                <option value="25">25</option>
+                                <option value="30">30</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <div class="quick-actions" style="margin-top: 15px;">
+                        <button class="quick-btn" onclick="saveDefaults()">
+                            <i class="fas fa-save"></i> Salvar Configurações
+                        </button>
+                    </div>
+                </div>
+
+                <div class="default-values">
+                    <h3><i class="fas fa-plus-circle"></i> Adicionar Cavaleiro</h3>
+                                       
+                    <div class="form-group">
+                        <label for="myKnightSelect">Cavaleiro</label>
+                        <select id="myKnightSelect">
+                            <option value="">Selecione um cavaleiro base</option>
+                        </select>
+                    </div>
+                    
+                    <div class="attributes-grid">
+                        <div class="attribute-group">
+                            <label for="myKnightStars">Estrelas</label>
+                            <input type="number" id="myKnightStars" min="5" max="16" value="16">
+                        </div>
+                        
+                        <div class="attribute-group">
+                            <label for="myKnightArmor">Armadura</label>
+                            <select id="myKnightArmor">
+                                <option value="0">0</option>
+                                <option value="10">10</option>
+                                <option value="20">20</option>
+                                <option value="30" selected>30</option>
+                                <option value="40">40</option>
+                            </select>
+                        </div>
+                        
+                        <div class="attribute-group">
+                            <label for="myKnightConstellation">Constelação</label>
+                            <select id="myKnightConstellation">
+                                <option value="0">0</option>
+                                <option value="3">3</option>
+                                <option value="9" selected>9</option>
+                                <option value="10">10</option>
+                            </select>
+                        </div>
+                        
+                        <div class="attribute-group">
+                            <label for="myKnightArayas">Arayas</label>
+                            <select id="myKnightArayas">
+                                <option value="0" selected>0</option>
+                                <option value="5">5</option>
+                                <option value="10">10</option>
+                                <option value="15">15</option>
+                                <option value="20">20</option>
+                                <option value="25">25</option>
+                                <option value="30">30</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <div class="quick-actions" style="margin-top: 15px;">
+                        <button class="quick-btn purple" onclick="addMyKnight()">
+                            <i class="fas fa-plus"></i> Adicionar Cavaleiro
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="default-values">
+                    <h3><i class="fas fa-users"></i> Meus Cavaleiros Cadastrados</h3>
+                    <select class="my-knights-select" id="myKnightsSelect" onchange="selectMyKnight()">
+                        <option value="">Selecione um cavaleiro para editar ou excluir</option>
+                    </select>
+                    
+                    <div class="my-knights-actions" id="myKnightsActions" style="display: none;">
+                        <button class="my-knights-btn edit" onclick="editSelectedMyKnight()">
+                            <i class="fas fa-edit"></i> Editar
+                        </button>
+                        <button class="my-knights-btn delete" onclick="deleteSelectedMyKnight()">
+                            <i class="fas fa-trash"></i> Excluir
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Time de Ataque -->
+            <div class="section attack">
+                <h2 class="section-title">
+                    <span><i class="fas fa-crosshairs"></i> Time de Ataque</span>
+                </h2>
+                
+                <!-- Botões Salvar Time e Times Salvos com melhor espaçamento -->
+                <div class="team-actions" style="display: flex; gap: 10px; margin-bottom: 15px;">
+                    <button class="quick-btn attack" onclick="saveAttackTeam()" title="Salvar este time para reutilizar">
+                        <i class="fas fa-bookmark"></i> Salvar
+                    </button>
+                    <button class="quick-btn attack" onclick="showTeamSelectionModal('attack')" title="Carregar time salvo">
+                        <i class="fas fa-folder-open"></i> Carregar
+                    </button>
+                </div>
+                
+                <!-- Nome do Time -->
+                <div class="team-name-header attack">
+                    <div class="team-name-label">
+                        <i class="fas fa-flag"></i> Time:
+                    </div>
+                    <input type="text" id="attackTeamName" class="team-name-input attack" 
+                        placeholder="" 
+                        maxlength="50">
+                </div>
+                
+                <!-- Linha 1: Ressonância e Poder -->
+                <div class="team-row">
+                    <div class="team-field-group">
+                        <div class="form-group" style="flex: 1;">
+                            <label for="attackResonance">Ressonância</label>
+                            <input type="number" id="attackResonance" min="0" max="900" value="0">
+                        </div>
+                        <div class="form-group" style="flex: 1; position: relative;">
+                            <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 5px;">
+                                <label for="attackPower" style="display: flex; align-items: center; gap: 8px;">
+                                    Poder Total
+                                    <label class="checkbox-estimated" style="display: flex; align-items: center; gap: 3px; cursor: pointer; font-size: 0.75rem; color: #666; font-weight: normal;">
+                                        <input type="checkbox" id="attackPowerEstimated" style="margin: 0; width: 14px; height: 14px;">
+                                    </label>
+                                </label>
+                            </div>
+                            <input type="number" id="attackPower" min="0" value="1000000">
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Linha 2: Estigma -->
+                <div class="team-row">
+                    <div class="form-group">
+                        <label for="attackStigma">Estigma</label>
+                        <select id="attackStigma">
+                            <option value="1" selected>Poder de Deslizamento</option>
+                            <option value="2">Velocidade Relâmpago</option>
+                            <option value="3">Espada da Vitória</option>
+                            <option value="4">Sabedoria da Deusa</option>
+                            <option value="5">Égide de Asclépio</option>
+                            <option value="6">Roubo do Fogo Sagrado</option>
+                            <option value="7">Punição por Ganância</option>
+                            <option value="8">Presente do Patrono</option>
+                            <option value="9">Maldição da Caixa Mágica</option>
+                            <option value="10">Controle do Destino</option>
+                            <option value="11">Nenhum</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <!-- Linha 3: Nível do Estigma e Checkbox Meu Time -->
+                <div class="team-row">
+                    <div class="team-field-group">
+                        <div class="form-group" style="flex: 1;">
+                            <label for="attackStigmaLevel">Nível do Estigma</label>
+                            <input type="number" id="attackStigmaLevel" min="0" max="30" value="30">
+                        </div>
+                        <div class="form-group" style="flex: 1; display: flex; align-items: center; justify-content: flex-end;">
+                            <label class="my-team-label">
+                                <input type="checkbox" id="attackIsMyTeam" class="my-team-checkbox" onchange="toggleMyTeam('attack')">
+                                <span>Meu Time</span>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+                
+                <h3 class="section-title" style="font-size: 1.2rem; margin-top: 20px;">
+                    <i class="fas fa-crosshairs"></i> Cavaleiros (Posições 1-5)
+                </h3>
+                
+                <div class="team-grid" id="attackTeam">
+                    <!-- Os cavaleiros serão gerados pelo JavaScript -->
+                </div>
+                
+                <!-- Botões de Estimar Poder e Treinar Modelo APENAS na aba de Ataque -->
+                <div class="team-estimate-actions" style="display: flex; gap: 10px; margin-top: 20px; justify-content: center;">
+                    <button class="quick-btn attack" onclick="estimateTeamPower('attack')">
+                        <i class="fas fa-calculator"></i> Estimar Poder
+                    </button>
+                </div>
+            </div>
+
+            <!-- Time de Defesa -->
+            <div class="section defense">
+                <h2 class="section-title">
+                    <span><i class="fas fa-shield-alt"></i> Time de Defesa</span>
+                </h2>
+                
+                <!-- Botões Salvar Time e Times Salvos com melhor espaçamento -->
+                <div class="team-actions" style="display: flex; gap: 10px; margin-bottom: 15px;">
+                    <button class="quick-btn defense" onclick="saveDefenseTeam()" title="Salvar este time para reutilizar">
+                        <i class="fas fa-bookmark"></i> Salvar
+                    </button>
+                    <button class="quick-btn defense" onclick="showTeamSelectionModal(false)" title="Carregar time salvo">
+                        <i class="fas fa-folder-open"></i> Carregar
+                    </button>
+                </div>
+                
+                <!-- Nome do Time -->
+                <div class="team-name-header defense">
+                    <div class="team-name-label">
+                        <i class="fas fa-flag"></i> Time:
+                    </div>
+                    <input type="text" id="defenseTeamName" class="team-name-input defense" 
+                        placeholder="" 
+                        maxlength="50">
+                </div>
+                
+                <!-- Linha 1: Ressonância e Poder -->
+                <div class="team-row">
+                    <div class="team-field-group">
+                        <div class="form-group" style="flex: 1;">
+                            <label for="defenseResonance">Ressonância</label>
+                            <input type="number" id="defenseResonance" min="0" max="900" value="0">
+                        </div>
+                        <div class="form-group" style="flex: 1; position: relative;">
+                            <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 5px;">
+                                <label for="defensePower" style="display: flex; align-items: center; gap: 8px;">
+                                    Poder Total
+                                    <label class="checkbox-estimated" style="display: flex; align-items: center; gap: 3px; cursor: pointer; font-size: 0.75rem; color: #666; font-weight: normal;">
+                                        <input type="checkbox" id="defensePowerEstimated" style="margin: 0; width: 14px; height: 14px;">
+                                    </label>
+                                </label>
+                            </div>
+                            <input type="number" id="defensePower" min="0" value="10000">
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Linha 2: Estigma -->
+                <div class="team-row">
+                    <div class="form-group">
+                        <label for="defenseStigma">Estigma</label>
+                        <select id="defenseStigma">
+                            <option value="1" selected>Poder de Deslizamento</option>
+                            <option value="2">Velocidade Relâmpago</option>
+                            <option value="3">Espada da Vitória</option>
+                            <option value="4">Sabedoria da Deusa</option>
+                            <option value="5">Égide de Asclépio</option>
+                            <option value="6">Roubo do Fogo Sagrado</option>
+                            <option value="7">Punição por Ganância</option>
+                            <option value="8">Presente do Patrono</option>
+                            <option value="9">Maldição da Caixa Mágica</option>
+                            <option value="10">Controle do Destino</option>
+                            <option value="11">Nenhum</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <!-- Linha 3: Nível do Estigma e Checkbox Meu Time -->
+                <div class="team-row">
+                    <div class="team-field-group">
+                        <div class="form-group" style="flex: 1;">
+                            <label for="defenseStigmaLevel">Nível do Estigma</label>
+                            <input type="number" id="defenseStigmaLevel" min="0" max="30" value="30">
+                        </div>
+                        <div class="form-group" style="flex: 1; display: flex; align-items: center; justify-content: flex-end;">
+                            <label class="my-team-label">
+                                <input type="checkbox" id="defenseIsMyTeam" class="my-team-checkbox" onchange="toggleMyTeam('defense')">
+                                <span>Meu Time</span>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+                
+                <h3 class="section-title" style="font-size: 1.2rem; margin-top: 20px;">
+                    <i class="fas fa-shield-alt"></i> Cavaleiros (Posições 1-5)
+                </h3>
+                
+                <div class="team-grid" id="defenseTeam">
+                    <!-- Os cavaleiros serão gerados pelo JavaScript -->
+                </div>
+                
+                <!-- Botão de Estimar Poder APENAS na aba de Defesa -->
+                <div class="team-estimate-actions" style="display: flex; gap: 10px; margin-top: 20px; justify-content: center;">
+                    <button class="quick-btn defense" onclick="estimateTeamPower('defense')">
+                        <i class="fas fa-calculator"></i> Estimar Poder
+                    </button>
+                </div>
+            </div>
+
+            <!-- Resultado da Batalha -->
+            <div class="section result">
+                <h2 class="section-title"><i class="fas fa-trophy"></i> Resultado da Batalha</h2>
+                
+                <div class="form-group">
+                    <label>Quem venceu?</label>
+                    <div class="result-options">
+                        <div class="result-option" data-winner="attack" onclick="selectWinner('attack')">
+                            <i class="fas fa-crosshairs fa-2x" style="color: #e74c3c;"></i>
+                            <div style="margin-top: 10px; font-weight: bold;">Time de Ataque</div>
+                        </div>
+                        <div class="result-option" data-winner="defense" onclick="selectWinner('defense')">
+                            <i class="fas fa-shield-alt fa-2x" style="color: #2ecc71;"></i>
+                            <div style="margin-top: 10px; font-weight: bold;">Time de Defesa</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label>Estrelas do Vencedor</label>
+                    <div class="star-rating">
+                        <span class="star" data-stars="1" onclick="selectStars(1)">1⭐</span>
+                        <span class="star" data-stars="2" onclick="selectStars(2)">2⭐</span>
+                        <span class="star" data-stars="3" onclick="selectStars(3)">3⭐</span>
+                    </div>
+                </div>
+                
+                <div class="stats-panel">
+                    <h3><i class="fas fa-chart-bar"></i> Estatísticas da Batalha</h3>
+                    <div class="stats-grid">
+                        <div class="stat-item">
+                            <div class="stat-value" id="totalAttackPower">0</div>
+                            <div class="stat-label">Poder Ataque</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-value" id="totalDefensePower">0</div>
+                            <div class="stat-label">Poder Defesa</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-value" id="differencePower">0</div>
+                            <div class="stat-label">Diferença</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Botão Salvar Batalha movido para cá -->
+                <div style="text-align: center; margin-top: 30px;">
+                    <button class="btn-save" onclick="saveBattle()" style="width: 100%; max-width: 300px; padding: 15px;">
+                        <i class="fas fa-save"></i> Salvar Batalha
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Painel de Batalhas Salvas -->
+        <div id="battlesPanel" style="display: none;">
+            <div style="margin-bottom: 20px; padding-bottom: 15px; border-bottom: 1px solid #eee;">
+                <h2 class="section-title"><i class="fas fa-history"></i> Batalhas Registradas</h2>
+                <div style="font-size: 0.9rem; color: #7f8c8d; margin-top: 5px;">
+                    Mostrando ${battlesDB.length} batalhas registradas
+                </div>
+            </div>
+            <div id="battlesList">
+                <!-- As batalhas serão carregadas aqui -->
+            </div>
+        </div>
+        
+        <div id="statisticsPanel">
+            <div id="statisticsHeader">
+                <div style="display: flex; align-items: center; justify-content: space-between;">
+                    <h2 class="section-title" style="margin: 0;">
+                        <i class="fas fa-chart-pie"></i> Estatísticas Detalhadas
+                    </h2>
+                    <button onclick="showStatistics()" style="background: #e74c3c; color: white; border: none; padding: 8px 16px; border-radius: 5px; cursor: pointer; font-size: 0.9rem; display: flex; align-items: center; gap: 5px;">
+                        <i class="fas fa-times"></i> Fechar
+                    </button>
+                </div>
+            </div>
+            <div id="statisticsContent">
+                <!-- As estatísticas serão carregadas aqui -->
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <p>Sistema de Registro de Batalhas - Saint Seiya: Lendas da Justiça © 2025</p>
+        <p>Versão 3.0 - Meus Cavaleiros | Troca de Posições | Dados preservados contra limpeza de cache</p>
+    </footer>
+
+    <!-- Seu JavaScript -->
+    <script src="js/constants.js"></script>
+    <script src="js/knights.js"></script>
+    <script src="js/ui.js"></script>
+    <script src="js/teams.js"></script>
+    <script src="js/battles.js"></script>
+    <script src="js/analysis.js"></script>
+    <script src="js/modals.js"></script>
+    <script src="js/stats.js"></script>
+    <script src="js/power-model.js"></script>
+    <script src="https://unpkg.com/@supabase/supabase-js@2"></script>
+    <script src="js/database-api.js"></script>
+    <script src="js/main.js"></script>
+
+    <!-- PAINEL DE FERRAMENTAS - VERSÃO SIMPLIFICADA -->
+    <div id="toolsPanel" style="position: fixed; bottom: 20px; left: 20px; z-index: 10000;">
+        <button id="toolsButton" style="background: #3498db; color: white; padding: 12px 20px; border: none; border-radius: 50px; cursor: pointer; font-weight: bold; box-shadow: 0 4px 10px rgba(0,0,0,0.3); display: flex; align-items: center; gap: 8px;">
+            <i class="fas fa-tools"></i>
+            <span>Ferramentas</span>
+        </button>
+        
+        <div id="toolsMenu" style="display: none; margin-top: 10px; background: white; border-radius: 8px; padding: 10px; box-shadow: 0 4px 15px rgba(0,0,0,0.2); min-width: 200px;">
+            <button onclick="analyzeOpponentTeamAdvanced()" style="width: 100%; text-align: left; padding: 8px 12px; border: none; background: none; cursor: pointer; display: flex; align-items: center; gap: 8px;">
+                <i class="fas fa-robot"></i> Analisar
+            </button>
+            <hr style="margin: 5px 0; border: none; border-top: 1px solid #eee;">
+            <button onclick="initiateModelTraining()" style="width: 100%; text-align: left; padding: 8px 12px; border: none; background: none; cursor: pointer; display: flex; align-items: center; gap: 8px;">
+                <i class="fas fa-brain"></i> Treinar Modelo
+            </button>
+            <hr style="margin: 5px 0; border: none; border-top: 1px solid #eee;">
+            <button onclick="updateAllEstimatedPowers()" style="width: 100%; text-align: left; padding: 8px 12px; border: none; background: none; cursor: pointer; display: flex; align-items: center; gap: 8px;">
+                <i class="fas fa-sync-alt"></i> Atualizar Estimativas
+            </button>
+            <hr style="margin: 5px 0; border: none; border-top: 1px solid #eee;">
+            <button onclick="viewBattles()" style="width: 100%; text-align: left; padding: 8px 12px; border: none; background: none; cursor: pointer; display: flex; align-items: center; gap: 8px;">
+                <i class="fas fa-list"></i> Batalhas
+            </button>
+            <hr style="margin: 5px 0; border: none; border-top: 1px solid #eee;">
+            <button onclick="showStatistics()" style="width: 100%; text-align: left; padding: 8px 12px; border: none; background: none; cursor: pointer; display: flex; align-items: center; gap: 8px;">
+                <i class="fas fa-chart-pie"></i> Estatísticas
+            </button>
+        </div>
+    </div>
+
+</body>
+</html>
